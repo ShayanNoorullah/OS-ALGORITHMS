@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CPU Scheduling Visualizer · Shayan Noorullah</title>
+<meta name="description" content="Compare eight CPU scheduling policies (FCFS, Round Robin, SPN, SRT, HRRN, Feedback and Aging) on your own processes, with timelines and turnaround statistics.">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><div><h1>CPU Scheduling Visualizer</h1><p>Enter processes, pick the policies to compare, and see each one's timeline and turnaround times.</p></div></header>
+
+  <div class="layout">
+    <section class="card">
+      <div class="row between"><h2>Processes</h2><div class="row"><select id="preset" aria-label="Load an example"></select><button id="add">Add process</button></div></div>
+      <table class="proc"><thead><tr><th>Name</th><th>Arrival</th><th id="thService">Service</th><th></th></tr></thead><tbody id="procs"></tbody></table>
+      <label class="field">Simulate until time <input type="number" id="last" min="1" max="200" value="20"></label>
+      <p class="muted small" id="procHint">Arrival times must be in order. Names are one or two characters.</p>
+    </section>
+    <section class="card">
+      <h2>Policies</h2>
+      <div id="policies" class="policies"></div>
+      <div class="row"><button class="primary" id="run">Run comparison</button><span id="err" class="err"></span></div>
+    </section>
+  </div>
+
+  <section id="out"></section>
+
+  <section class="card legend-card">
+    <div class="legend"><span><i class="sw run"></i>Running</span><span><i class="sw wait"></i>Ready, waiting</span><span><i class="sw idle"></i>Not arrived or finished</span></div>
+  </section>
+
+  <footer class="foot"><span>Shayan Noorullah</span><a href="https://github.com/ShayanNoorullah/OS-ALGORITHMS">Source on GitHub (C++)</a><a href="https://shayannoorullah.tech">shayannoorullah.tech</a></footer>
+</div>
+<script src="sched.js"></script><script src="app.js"></script>
+</body>
+</html>
